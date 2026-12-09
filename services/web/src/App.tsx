@@ -1,6 +1,6 @@
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3,
-  HeartPulse, MapPin, Menu, Search, ShieldCheck, Star, X,
+  HeartPulse, MapPin, Menu, Search, ShieldCheck, Star, Stethoscope, X,
 } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { api, session } from "./api";
@@ -31,6 +31,14 @@ function formattedDate(value: string): string {
   return new Date(`${value}T12:00:00`).toLocaleDateString(undefined, {
     weekday: "short", month: "short", day: "numeric",
   });
+}
+
+function formatPrice(amount: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
 }
 
 function App() {
@@ -103,7 +111,7 @@ function App() {
       session.setToken(result.token);
       setUser(result.user);
       setAuthOpen(false);
-      setNotice(`Welcome${authMode === "signup" ? " to Carely" : " back"}, ${result.user.name.split(" ")[0]}.`);
+      setNotice(`Welcome${authMode === "signup" ? " to CareConnect" : " back"}, ${result.user.name.split(" ")[0]}.`);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not sign in.");
     }
@@ -130,9 +138,9 @@ function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Carely home">
-          <span className="brand-mark"><HeartPulse size={21} strokeWidth={2.5} /></span>
-          <span>carely<span className="brand-dot">.</span></span>
+        <a className="brand" href="#" aria-label="CareConnect Clinic Portal home">
+          <span className="brand-mark"><Stethoscope size={21} strokeWidth={2.2} /></span>
+          <span className="brand-copy"><span className="brand-name">CareConnect</span><span className="brand-subtitle">Clinic Portal</span></span>
         </a>
         <button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setMobileMenu(!mobileMenu)}>
           {mobileMenu ? <X size={21} /> : <Menu size={21} />}
@@ -160,9 +168,9 @@ function App() {
       <main>
         <section className="hero">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" /> YOUR HEALTH, YOUR WAY</div>
-            <h1>Good care<br />starts <span>right here.</span></h1>
-            <p className="hero-description">Thoughtful healthcare, made a little easier. Find a doctor you trust and book a time that works for you.</p>
+            <div className="eyebrow"><span className="eyebrow-dot" /> A BETTER WAY TO FIND CARE</div>
+            <h1>Good care,<br />made <span>personal.</span></h1>
+            <p className="hero-description">Meet trusted local doctors, explore your options, and book an appointment that fits your life — all in one place.</p>
             <div className="hero-buttons">
               <a className="button button-primary button-large" href="#doctors">Book an Appointment <ArrowRight size={17} /></a>
               <a className="text-link" href="#how-it-works">How it works <ArrowDown size={15} /></a>
@@ -171,22 +179,22 @@ function App() {
               <div className="proof-avatars" aria-hidden="true">
                 <span>JM</span><span>SK</span><span>AL</span><span>+</span>
               </div>
-              <div><strong>Care that feels personal</strong><small>Trusted by your neighbors</small></div>
+              <div><strong>Thoughtful care, made simple</strong><small>Your next appointment is a few clicks away</small></div>
             </div>
           </div>
           <div className="hero-visual">
             <div className="hero-photo-wrap">
-              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=90" alt="A friendly doctor ready to help" />
-              <div className="photo-caption"><span className="caption-icon"><HeartPulse size={17} /></span><span><strong>Care you can count on</strong><small>Expertise meets empathy</small></span><span className="caption-check"><Check size={15} /></span></div>
+              <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1000&q=90" alt="Doctor in a white coat welcoming a patient" />
+              <div className="photo-caption"><span className="caption-icon"><HeartPulse size={17} /></span><span><strong>Meet your care team</strong><small>Qualified professionals, here to help</small></span><span className="caption-check"><Check size={15} /></span></div>
             </div>
-            <div className="floating-note"><span className="note-icon"><CalendarDays size={18} /></span><span><strong>Appointments, simplified</strong><small>Book in just a few clicks</small></span></div>
+            <div className="floating-note"><span className="note-icon"><CalendarDays size={18} /></span><span><strong>Care on your schedule</strong><small>Simple, secure online booking</small></span></div>
             <div className="decorative-star star-one">✳</div>
             <div className="decorative-star star-two">✦</div>
           </div>
           <div className="hero-bottom-note"><span>01</span> A calmer way to care <span className="note-line" /></div>
         </section>
 
-        <section className="trust-strip" aria-label="Carely benefits">
+        <section className="trust-strip" aria-label="CareConnect benefits">
           <div><span className="trust-icon"><ShieldCheck size={20} /></span><span><strong>Care you can trust</strong><small>Qualified, reviewed professionals</small></span></div>
           <div><span className="trust-icon"><Clock3 size={20} /></span><span><strong>On your schedule</strong><small>Find a time that works for you</small></span></div>
           <div><span className="trust-icon"><HeartPulse size={20} /></span><span><strong>Here for your health</strong><small>Care that puts you first</small></span></div>
@@ -268,7 +276,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer"><a className="brand" href="#"><span className="brand-mark"><HeartPulse size={19} /></span><span>carely<span className="brand-dot">.</span></span></a><span>Care that feels like care. <span>© {new Date().getFullYear()} Carely</span></span><a href="#doctors">Find your care team <ArrowUpRight size={14} /></a></footer>
+      <footer className="footer"><a className="brand" href="#" aria-label="CareConnect Clinic Portal home"><span className="brand-mark"><Stethoscope size={18} strokeWidth={2.2} /></span><span className="brand-copy"><span className="brand-name">CareConnect</span><span className="brand-subtitle">Clinic Portal</span></span></a><span>Care that feels like care. <span>© {new Date().getFullYear()} CareConnect Clinic Portal</span></span><a href="#doctors">Find your care team <ArrowUpRight size={14} /></a></footer>
 
       {notice && <div className="toast" role="status"><Check size={17} />{notice}<button aria-label="Dismiss message" onClick={() => setNotice("")}><X size={15} /></button></div>}
       {authOpen && <AuthDialog mode={authMode} setMode={setAuthMode} onClose={() => { setAuthOpen(false); setError(""); }} onSubmit={handleAuth} error={error} />}
@@ -306,7 +314,7 @@ function DoctorCard({ doctor, onBook }: { doctor: Doctor; onBook: () => void }) 
         <p className="doctor-qualifications">{doctor.qualifications}</p>
         <div className="doctor-meta"><span><Clock3 size={14} /> {doctor.experience} years</span><span><MapPin size={14} /> {doctor.location}</span></div>
         {detailsOpen && <div className="doctor-bio"><p>{doctor.bio}</p><span>Available {doctor.availableDays} · {doctor.reviews} patient reviews</span></div>}
-        <div className="doctor-card-footer"><span className="doctor-fee"><strong>${doctor.fee}</strong> / visit</span><button className="book-button" onClick={onBook}>Book visit <ArrowRight size={15} /></button></div>
+        <div className="doctor-card-footer"><span className="doctor-fee"><strong>{formatPrice(doctor.fee)}</strong> / visit</span><button className="book-button" onClick={onBook}>Book visit <ArrowRight size={15} /></button></div>
       </div>
     </article>
   );
@@ -334,7 +342,7 @@ function AuthDialog({ mode, setMode, onClose, onSubmit, error }: {
           {error && <div className="alert alert-error" role="alert">{error}</div>}
           <button className="button button-primary button-full" type="submit">{mode === "signup" ? "Create your account" : "Sign in"} <ArrowRight size={16} /></button>
         </form>
-        <p className="auth-switch">{mode === "signup" ? "Already have an account?" : "New to Carely?"} <button onClick={() => setMode(mode === "signup" ? "login" : "signup")}>{mode === "signup" ? "Sign in" : "Create an account"}</button></p>
+        <p className="auth-switch">{mode === "signup" ? "Already have an account?" : "New to CareConnect?"} <button onClick={() => setMode(mode === "signup" ? "login" : "signup")}>{mode === "signup" ? "Sign in" : "Create an account"}</button></p>
       </section>
     </div>
   );
@@ -383,7 +391,7 @@ function BookingDialog({ doctor, onClose, onBooked }: { doctor: Doctor; onClose:
           <div className="slot-label">Available times <span>{slots.length ? `${slots.length} open` : ""}</span></div>
           {slots.length ? <div className="slot-grid">{slots.map((slot) => <button key={slot} type="button" className={time === slot ? "slot-button chosen" : "slot-button"} onClick={() => setTime(slot)}>{slot}</button>)}</div> : <div className="no-slots">No times available for this day. Please choose another.</div>}
           {error && <div className="alert alert-error" role="alert">{error}</div>}
-          <div className="booking-summary"><span><CalendarDays size={16} />{formattedDate(date)}{time ? ` · ${time}` : ""}</span><strong>${doctor.fee} <small>/ visit</small></strong></div>
+          <div className="booking-summary"><span><CalendarDays size={16} />{formattedDate(date)}{time ? ` · ${time}` : ""}</span><strong>{formatPrice(doctor.fee)} <small>/ visit</small></strong></div>
           <button className="button button-primary button-full" disabled={!time || busy} type="submit">{busy ? "Confirming…" : "Confirm appointment"} <ArrowRight size={16} /></button>
         </form>
         <p className="secure-note"><ShieldCheck size={14} /> Your appointment is reserved securely.</p>

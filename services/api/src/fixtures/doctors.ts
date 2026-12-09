@@ -11,7 +11,7 @@ export const doctors: Doctor[] = [
     reviews: 284,
     location: "Downtown Medical Centre",
     fee: 75,
-    photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=720&q=85",
+    photo: "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=720&q=85",
     bio: "Dr. Shah provides thoughtful, whole-person care for adults and families, with a special interest in preventive health.",
     availableDays: "Mon – Fri",
   },
