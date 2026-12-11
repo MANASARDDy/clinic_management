@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, NavLink, useLocation, useNavigate, useParams } from "react-router-dom";
-import { CalendarDays, HeartPulse, LogOut, Stethoscope, UserRound } from "lucide-react";
+import { CalendarDays, LogOut, Stethoscope, UserRound } from "lucide-react";
 import { api, session } from "./api";
 
 const roleLabels = {
@@ -45,7 +45,7 @@ export function RoleSelect() {
   return (
     <main className="role-page role-select-page">
       <header className="role-header">
-        <NavLink className="role-brand" to="/"><HeartPulse size={20} /> CareConnect</NavLink>
+        <NavLink className="role-brand" to="/"><span className="role-brand-mark"><img src="/carepoint-mark.svg" alt="" /></span> CarePoint</NavLink>
         <NavLink className="role-back" to="/">Back to website</NavLink>
       </header>
       <section className="role-select-card">
@@ -114,7 +114,7 @@ export function RoleAuth() {
   return (
     <main className="role-page auth-page">
       <header className="role-header">
-        <NavLink className="role-brand" to="/"><HeartPulse size={20} /> CareConnect</NavLink>
+        <NavLink className="role-brand" to="/"><span className="role-brand-mark"><img src="/carepoint-mark.svg" alt="" /></span> CarePoint</NavLink>
         <NavLink className="role-back" to="/role-select">Change role</NavLink>
       </header>
       <section className="role-auth-card">
@@ -173,7 +173,7 @@ function DashboardShell({ role, title, children }) {
   return (
     <main className="dashboard-page">
       <aside className="dashboard-sidebar">
-        <NavLink className="role-brand" to="/"><HeartPulse size={20} /> CareConnect</NavLink>
+        <NavLink className="role-brand" to="/"><span className="role-brand-mark"><img src="/carepoint-mark.svg" alt="" /></span> CarePoint</NavLink>
         <div className="dashboard-role">{roleLabels[role]} dashboard</div>
         <button className="dashboard-logout" onClick={() => void logout()}><LogOut size={16} /> Sign out</button>
       </aside>
