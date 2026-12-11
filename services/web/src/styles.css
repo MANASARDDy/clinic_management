@@ -350,3 +350,92 @@ h1, h2, h3, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.role-page { min-height: 100vh; background: linear-gradient(135deg, #edf6f1, #f7faf8); }
+.role-header { height: 76px; padding: 0 6vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dde8e1; background: rgba(255,255,255,.88); }
+.role-brand { display: inline-flex; align-items: center; gap: 8px; color: #174d43; font: 800 18px "Manrope", sans-serif; }
+.role-brand svg { color: #147d72; }
+.role-back { color: #64766d; font-size: 12px; font-weight: 700; }
+.role-select-card, .role-auth-card { width: min(920px, calc(100% - 32px)); margin: 70px auto; background: #fff; border: 1px solid #e2ebe5; border-radius: 18px; box-shadow: 0 18px 50px rgba(32,76,60,.09); text-align: center; }
+.role-select-card { padding: 48px; }
+.role-auth-card { width: min(440px, calc(100% - 32px)); padding: 38px; }
+.role-eyebrow { color: #5f887a; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.role-select-card h1, .role-auth-card h1 { margin: 12px 0 8px; color: #19332f; font: 800 34px "Manrope", sans-serif; }
+.role-auth-card h1 { font-size: 27px; }
+.role-select-card > p { color: #7d8f87; font-size: 13px; margin-bottom: 30px; }
+.role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.role-option { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 20px; border: 1px solid #dde7e1; border-radius: 14px; transition: .2s; }
+.role-option:hover { transform: translateY(-3px); border-color: #91c2b2; box-shadow: 0 12px 25px rgba(32,76,60,.08); }
+.role-option > span { width: 48px; height: 48px; display: grid; place-items: center; color: #147d72; background: #edf6f1; border-radius: 14px; }
+.role-option strong { color: #27443a; font: 800 16px "Manrope", sans-serif; }
+.role-option small { max-width: 170px; color: #83938d; line-height: 1.6; font-size: 11px; }
+.role-icon { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 18px; color: #147d72; background: #edf6f1; border-radius: 14px; }
+.role-info { margin: 16px 0; padding: 11px; color: #6d6653; background: #fbf7ea; border: 1px solid #eee4c5; border-radius: 8px; font-size: 10px; line-height: 1.6; }
+.role-form { display: grid; gap: 13px; margin-top: 22px; text-align: left; }
+.role-form label { display: grid; gap: 7px; color: #526378; font-size: 11px; font-weight: 700; }
+.role-form input { height: 44px; padding: 0 12px; border: 1px solid #dfe7e2; border-radius: 8px; }
+.role-hint { color: #81918a; font-size: 10px; font-weight: 400; line-height: 1.5; }
+.role-submit { height: 46px; border: 0; border-radius: 8px; color: #fff; background: #147d72; font-weight: 800; }
+.role-switch { margin-top: 16px; border: 0; background: transparent; color: #64766d; font-size: 11px; }
+.otp-copy { margin: 0; color: #71827e; font-size: 11px; line-height: 1.6; }
+.otp-resend { justify-self: start; padding: 0; border: 0; color: #147d72; background: transparent; font-size: 11px; font-weight: 700; }
+.role-alert { padding: 10px 12px; border-radius: 8px; font-size: 11px; text-align: left; }
+.role-alert-error { color: #9b4639; background: #fff2ef; border: 1px solid #f1d1cb; }
+.role-alert-success { color: #276b54; background: #edf8f2; border: 1px solid #cbdfd3; }
+.role-loading { min-height: 100vh; display: grid; place-items: center; color: #71827e; background: #f6f8f6; }
+.dashboard-page { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; background: #f4f7f5; }
+.dashboard-sidebar { padding: 28px 24px; display: flex; flex-direction: column; background: #174d43; }
+.dashboard-sidebar .role-brand { color: #fff; }
+.dashboard-sidebar .role-brand svg { color: #9ed1c4; }
+.dashboard-role { margin-top: 60px; color: #bcd4cc; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.dashboard-logout { margin-top: auto; height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; color: #fff; background: rgba(255,255,255,.08); font-size: 11px; }
+.dashboard-content { min-width: 0; padding: 38px 44px; }
+.dashboard-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.dashboard-header span { color: #81918a; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; }
+.dashboard-header h1 { margin: 8px 0 0; color: #19332f; font: 800 30px "Manrope", sans-serif; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(140px, 220px)); gap: 12px; margin-bottom: 18px; }
+.dashboard-stats article { padding: 20px; background: #fff; border: 1px solid #e3ebe6; border-radius: 12px; }
+.dashboard-stats article span { display: block; color: #7d8d86; font-size: 11px; }
+.dashboard-stats article strong { display: block; margin-top: 8px; color: #174d43; font: 800 28px "Manrope", sans-serif; }
+.dashboard-table-card { background: #fff; border: 1px solid #e3ebe6; border-radius: 12px; padding: 20px; }
+.dashboard-table-card h2 { margin: 0 0 16px; color: #2b453b; font: 800 16px "Manrope", sans-serif; }
+.dashboard-table { overflow-x: auto; }
+.dashboard-table-head, .dashboard-table-row { min-width: 650px; display: grid; grid-template-columns: 1.5fr 1fr .7fr .7fr; gap: 12px; align-items: center; }
+.dashboard-table-head { padding: 9px 12px; color: #86958e; background: #f5f8f6; border-radius: 7px; font-size: 9px; text-transform: uppercase; letter-spacing: .8px; }
+.dashboard-table-row { min-height: 55px; padding: 8px 12px; border-bottom: 1px solid #edf2ef; color: #53665e; font-size: 11px; }
+.status { width: fit-content; padding: 5px 8px; border-radius: 12px; text-transform: capitalize; }
+.status-confirmed { color: #277052; background: #edf8f2; }
+.status-cancelled { color: #9b584e; background: #fff1ee; }
+.status-available { color: #277052; background: #edf8f2; }
+.status-leave { color: #9b584e; background: #fff1ee; }
+.dashboard-empty { padding: 28px; color: #87958f; text-align: center; font-size: 12px; }
+.availability-card { margin-bottom: 18px; }
+.availability-help { margin: -4px 0 16px; color: #81918a; font-size: 11px; line-height: 1.6; }
+.availability-field { width: min(100%, 300px); display: grid; gap: 7px; margin: 12px 0; color: #53665e; font-size: 11px; font-weight: 700; }
+.availability-field input, .availability-field select { min-height: 40px; padding: 0 11px; border: 1px solid #dfe7e2; border-radius: 7px; background: #fff; color: #334960; }
+.break-editor { margin: 16px 0; }
+.break-inputs { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.break-inputs .availability-field { width: 170px; margin: 0; }
+.availability-button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 7px; color: #fff; background: #147d72; font-weight: 700; }
+.availability-button:disabled { opacity: .6; }
+.availability-button-secondary { color: #147d72; background: #edf6f1; }
+.break-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.break-list li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; color: #53665e; background: #f5f8f6; border-radius: 7px; font-size: 11px; }
+.break-list button { padding: 0; border: 0; color: #9b584e; background: transparent; font-size: 10px; }
+.availability-table { overflow-x: auto; }
+.availability-row { min-width: 650px; display: grid; grid-template-columns: 1.2fr .8fr 1.6fr .8fr; gap: 12px; align-items: center; min-height: 52px; border-bottom: 1px solid #edf2ef; color: #53665e; font-size: 11px; }
+.availability-row strong { color: #2b453b; }
+.schedule-note { margin: 0 0 12px; color: #71827e; font-size: 10px; line-height: 1.5; }
+.schedule-note-leave { color: #9b584e; }
+
+@media (max-width: 720px) {
+  .role-grid { grid-template-columns: 1fr; }
+  .role-select-card { padding: 28px 18px; }
+  .role-option { min-height: 150px; }
+  .dashboard-page { grid-template-columns: 1fr; }
+  .dashboard-sidebar { min-height: 72px; height: 72px; padding: 16px 20px; flex-direction: row; align-items: center; }
+  .dashboard-role { display: none; }
+  .dashboard-logout { margin: 0 0 0 auto; width: 42px; font-size: 0; }
+  .dashboard-content { padding: 28px 18px; }
+  .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
+}
