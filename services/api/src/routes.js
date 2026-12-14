@@ -663,6 +663,23 @@ exports.router.get("/dashboard/receptionist/availability", auth_1.requireAuth, (
     }));
     return res.json({ date, doctors: schedules });
 }));
+async function addAppointmentDetails(appointments) {
+    const patients = await (0, store_1.findPatientNamesByIds)(appointments.map((appointment) => appointment.userId));
+    const patientNames = new Map(patients.map((patient) => [patient.id, patient.name]));
+    const schedulePromises = new Map();
+    for (const appointment of appointments) {
+        const key = `${appointment.doctorId}:${appointment.date}`;
+        if (!schedulePromises.has(key)) {
+            schedulePromises.set(key, (0, store_1.findDoctorAvailability)(appointment.doctorId, appointment.date));
+        }
+    }
+    const schedules = new Map(await Promise.all([...schedulePromises.entries()].map(async ([key, schedule]) => [key, await schedule])));
+    return appointments.map((appointment) => ({
+        ...appointment,
+        patientName: patientNames.get(appointment.userId) || "Unknown patient",
+        doctorSchedule: schedules.get(`${appointment.doctorId}:${appointment.date}`),
+    }));
+}
 exports.router.get("/dashboard/doctor", auth_1.requireAuth, (0, auth_1.requireRole)("doctor"), asyncRoute(async (_req, res) => {
     const doctorId = _req.user?.doctorId;
     if (!doctorId) {
@@ -676,9 +693,10 @@ exports.router.get("/dashboard/doctor", auth_1.requireAuth, (0, auth_1.requireRo
         .filter((appointment) => appointment.doctorId === doctorId && appointment.status === "confirmed")
         .map((appointment) => ({ ...appointment, doctor }))
         .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+    const appointmentsWithDetails = await addAppointmentDetails(appointments);
     return res.json({
         doctor,
-        appointments,
+        appointments: appointmentsWithDetails,
         stats: {
             today: appointments.filter((appointment) => appointment.date === new Date().toISOString().slice(0, 10)).length,
             upcoming: appointments.length,
@@ -690,8 +708,9 @@ exports.router.get("/dashboard/receptionist", auth_1.requireAuth, (0, auth_1.req
     const appointments = (await (0, store_1.listAppointments)())
         .map((appointment) => ({ ...appointment, doctor: doctors.get(appointment.doctorId) }))
         .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+    const appointmentsWithDetails = await addAppointmentDetails(appointments);
     return res.json({
-        appointments,
+        appointments: appointmentsWithDetails,
         stats: {
             confirmed: appointments.filter((appointment) => appointment.status === "confirmed").length,
             cancelled: appointments.filter((appointment) => appointment.status === "cancelled").length,

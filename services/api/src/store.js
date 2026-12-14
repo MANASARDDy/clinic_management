@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.store = void 0;
 exports.resetStore = resetStore;
 exports.findUser = findUser;
+exports.findPatientNamesByIds = findPatientNamesByIds;
 exports.findUserByEmail = findUserByEmail;
 exports.findUserByDoctorId = findUserByDoctorId;
 exports.createUser = createUser;
@@ -89,6 +90,22 @@ async function findUser(id) {
         return exports.store.users.get(id);
     const record = await schemas_1.UserModel.findById(id).lean().exec();
     return record ? mapUser(record) : undefined;
+}
+async function findPatientNamesByIds(userIds) {
+    const ids = [...new Set(userIds)];
+    if (!ids.length)
+        return [];
+    if (!useMongo()) {
+        const users = [];
+        for (const id of ids) {
+            const user = exports.store.users.get(id);
+            if (user)
+                users.push({ id: user.id, name: user.name });
+        }
+        return users;
+    }
+    const records = await schemas_1.UserModel.find({ _id: { $in: ids } }).select({ name: 1 }).lean().exec();
+    return records.map((record) => ({ id: record._id, name: record.name }));
 }
 async function findUserByEmail(email) {
     if (!useMongo())

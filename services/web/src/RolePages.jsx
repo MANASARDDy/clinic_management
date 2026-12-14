@@ -394,12 +394,23 @@ function AppointmentTable({ appointments }) {
       <h2>Appointments</h2>
       {appointments.length ? (
         <div className="dashboard-table">
-          <div className="dashboard-table-head"><span>Doctor</span><span>Date</span><span>Time</span><span>Status</span></div>
+          <div className="dashboard-table-head"><span>Patient</span><span>Doctor</span><span>Date</span><span>Time</span><span>Doctor schedule</span><span>Status</span></div>
           {appointments.map((appointment) => (
             <div className="dashboard-table-row" key={appointment.id}>
+              <span>{appointment.patientName || "Unknown patient"}</span>
               <span>{appointment.doctor?.name || "Assigned doctor"}</span>
               <span>{appointment.date}</span>
               <span>{appointment.time}</span>
+              <span className="appointment-schedule">
+                <span className={`status status-${appointment.doctorSchedule?.status || "available"}`}>
+                  {appointment.doctorSchedule?.status === "leave" ? "On leave" : "Available"}
+                </span>
+                <small>
+                  {appointment.doctorSchedule?.breaks?.length
+                    ? `Breaks: ${appointment.doctorSchedule.breaks.map(({ start, end }) => `${start}-${end}`).join(", ")}`
+                    : "No breaks"}
+                </small>
+              </span>
               <span className={`status status-${appointment.status}`}>{appointment.status}</span>
             </div>
           ))}
