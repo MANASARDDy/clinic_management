@@ -76,6 +76,7 @@ export function RoleAuth() {
   const [mode, setMode] = useState(location.pathname.startsWith("/signup/") ? "signup" : "login");
   const [challenge, setChallenge] = useState(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   if (!validRole(role)) return <Navigate to="/role-select" replace />;
 
@@ -104,8 +105,10 @@ export function RoleAuth() {
   async function resendOtp() {
     if (!challenge) return;
     setError("");
+    setNotice("");
     try {
       setChallenge(await api.resendOtp(challenge.challengeId));
+      setNotice("A new OTP was sent to your phone.");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not resend the OTP.");
     }
@@ -150,6 +153,7 @@ export function RoleAuth() {
               <label>Password<input name="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={mode === "signup" ? 8 : 1} maxLength={72} required /></label>
             </>
           )}
+          {notice && <div className="role-alert role-alert-success">{notice}</div>}
           {error && <div className="role-alert role-alert-error">{error}</div>}
           <button className="role-submit" type="submit">{challenge ? mode === "signup" ? "Verify & create account" : "Verify & sign in" : "Send OTP"}</button>
         </form>

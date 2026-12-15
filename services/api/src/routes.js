@@ -129,6 +129,23 @@ async function requestOtp(phone, res) {
         throw error;
     }
 }
+async function resendOtpRequest(reqId, res) {
+    try {
+        return await (0, msg91_1.resendMsg91Otp)(reqId);
+    }
+    catch (error) {
+        if (error instanceof msg91_1.Msg91Error) {
+            console.error("[MSG91] OTP resend failed:", error.message, error.providerMessage || "");
+            const providerMessage = error.providerMessage?.toLowerCase() || "";
+            const message = String(error.code) === "408"
+                ? `MSG91 rejected the resend with code 408${providerMessage === "ipblocked" ? " (IPBlocked)" : ""}. Check the widget's IP/security restrictions; if they are off, contact MSG91 support.`
+                : "Could not resend an OTP right now. Please try again.";
+            res.status(502).json({ error: message });
+            return undefined;
+        }
+        throw error;
+    }
+}
 async function verifyOtpChallenge(challenge, otp, res) {
     let accessToken;
     try {
@@ -389,7 +406,7 @@ exports.router.post("/auth/otp/resend", asyncRoute(async (req, res) => {
         otpChallenges.delete(parsed.data.challengeId);
         return res.status(410).json({ error: "This OTP request expired. Start again." });
     }
-    const reqId = await requestOtp(challenge.phone, res);
+    const reqId = await resendOtpRequest(challenge.reqId, res);
     if (!reqId)
         return;
     challenge.reqId = reqId;

@@ -78,6 +78,12 @@ async function signup(name, email, role = "patient") {
             requestNumber += 1;
             return new Response(JSON.stringify({ type: "success", message: `request-${requestNumber}` }), { status: 200 });
         }
+        if (url.endsWith("/resendOtp")) {
+            if (!body.reqId || !body.widgetId || !body.tokenAuth) {
+                return new Response(JSON.stringify({ type: "error", message: "Missing resend fields" }), { status: 200 });
+            }
+            return new Response(JSON.stringify({ type: "success", reqId: body.reqId }), { status: 200 });
+        }
         if (url.endsWith("/verifyOtp")) {
             if (!body.widgetId || !body.tokenAuth || body.identifier !== undefined) {
                 return new Response(JSON.stringify({ type: "error", message: "Missing identifier" }), { status: 200 });
@@ -106,6 +112,19 @@ async function signup(name, email, role = "patient") {
     });
 });
 (0, vitest_1.describe)("authentication and authorization", () => {
+    (0, vitest_1.it)("resends OTP for the existing challenge", async () => {
+        const start = await (0, supertest_1.default)(app).post("/api/auth/login/start").send({
+            email: "alex@example.com",
+            password,
+            phone,
+            role: "patient",
+        }).expect(202);
+        const resend = await (0, supertest_1.default)(app).post("/api/auth/otp/resend").send({
+            challengeId: start.body.challengeId,
+        }).expect(200);
+        (0, vitest_1.expect)(resend.body.challengeId).toBe(start.body.challengeId);
+        (0, vitest_1.expect)(resend.body.expiresInSeconds).toBe(300);
+    });
     (0, vitest_1.it)("requires phone OTP for every role and blocks cross-role dashboards", async () => {
         const doctorToken = await signup("Dr. James Wilson", "doctor@example.com", "doctor");
         const receptionistToken = await signup("Desk Staff", "reception@example.com", "receptionist");

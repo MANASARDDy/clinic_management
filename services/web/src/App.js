@@ -122,6 +122,7 @@ function App() {
         setError("");
         try {
             setOtpChallenge(await api.resendOtp(otpChallenge.challengeId));
+            setNotice("A new OTP was sent to your phone.");
         }
         catch (reason) {
             setError(reason instanceof Error ? reason.message : "Could not resend the OTP.");

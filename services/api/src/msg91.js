@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Msg91OtpRejectedError = exports.Msg91Error = void 0;
 exports.sendMsg91Otp = sendMsg91Otp;
+exports.resendMsg91Otp = resendMsg91Otp;
 exports.verifyMsg91Otp = verifyMsg91Otp;
 exports.verifyMsg91AccessToken = verifyMsg91AccessToken;
 class Msg91Error extends Error {
@@ -72,6 +73,17 @@ async function sendMsg91Otp(identifier) {
         throw new Msg91Error("MSG91 did not return an OTP request ID.");
     }
     return reqId;
+}
+async function resendMsg91Otp(reqId) {
+    const data = await post("resendOtp", {
+        widgetId: requiredConfig("WIDGET_ID"),
+        reqId,
+        tokenAuth: requiredConfig("TOKEN_AUTH"),
+    });
+    if (data.type !== "success") {
+        throw new Msg91Error("MSG91 did not resend the OTP.");
+    }
+    return data.reqId || data.requestId || reqId;
 }
 async function verifyMsg91Otp(reqId, otp) {
     const data = await post("verifyOtp", {
